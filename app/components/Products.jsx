@@ -169,7 +169,7 @@ const router = useRouter();
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 ">
+          <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6 sm:gap-8">
             <div className="group p-6 sm:p-8 border border-gray-200 rounded-xl hover:border-red-500 transition duration-300 hover:-translate-y-2 hover:shadow-lg ">
               <h4 className="text-lg sm:text-xl font-semibold mb-4 text-red-600 ">
                 Seed Broadcasting
