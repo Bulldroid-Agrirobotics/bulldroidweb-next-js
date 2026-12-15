@@ -4,6 +4,7 @@ import { Products } from "./components/Products";
 import About from "./components/About_us";
 import { CTA } from "./components/CTA";
 import Footer from "./components/Footer";
+import News from "./components/News";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -25,6 +26,9 @@ export default function Home() {
       <div id="about" data-nav-section className="scroll-mt-16">
         <About />
       </div>
+      <div id="news" data-nav-section className="scroll-mt-16">
+        <News />
+        </div>
       <div id="contact" data-nav-section className="scroll-mt-16">
         <CTA />
       </div>
