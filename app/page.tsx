@@ -1,5 +1,8 @@
 import Navigation from "./components/Navigation";
 import Hero from "./components/Hero";
+import { Products } from "./components/Products";
+import About from "./components/About_us";
+import { CTA } from "./components/CTA";
 import Footer from "./components/Footer";
 import type { Metadata } from "next";
 
@@ -13,8 +16,19 @@ export default function Home() {
   return (
     <>
       <Navigation />
-      <Hero/>
-      <Footer/>
+      <div id="home" data-nav-section className="scroll-mt-16">
+        <Hero />
+      </div>
+      <div id="products" data-nav-section className="scroll-mt-16">
+        <Products />
+      </div>
+      <div id="about" data-nav-section className="scroll-mt-16">
+        <About />
+      </div>
+      <div id="contact" data-nav-section className="scroll-mt-16">
+        <CTA />
+      </div>
+      <Footer />
     </>
   );
 }
