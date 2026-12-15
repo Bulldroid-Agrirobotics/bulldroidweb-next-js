@@ -248,7 +248,7 @@ const router = useRouter();
       {/* CTA */}
       <div className="text-center mt-20 animate-fadeIn">
         <button
-          onClick={() => router.push("/about")} // FIXED: Replaced undefined navigate function with Next.js router
+          onClick={() => router.push("#about")} // FIXED: Replaced undefined navigate function with Next.js router
           className="
       inline-flex items-center gap-2
       px-8 py-4

@@ -250,7 +250,7 @@ export default function AboutUs() {
         {/* CTA SECTION */}
         <div className="text-center mt-20 animate-fadeIn">
           <button
-            onClick={() => router.push("/application")}
+            onClick={() => router.push("#application")}
             className="
               inline-flex items-center gap-2
               px-8 py-4
