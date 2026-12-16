@@ -32,11 +32,11 @@ function toDatabaseUpdates(event) {
     excerpt: event.excerpt,
     content: event.content,
     image: event.image,
-    additional_images: event.additionalImages,
-    event_date: event.eventDate,
-    location: event.location,
+    additional_images: event.additionalImages || [],
+    event_date: event.eventDate || null,
+    location: event.location || "",
     status: event.status,
-    published_at: event.publishedAt,
+    published_at: event.publishedAt || null,
     updated_at: event.updatedAt,
   };
 }
@@ -94,6 +94,7 @@ export async function PATCH(request, { params }) {
   try {
     const { id } = await params;
     const body = await request.json();
+    console.log("EDIT REQUEST BODY:", body);
 
     const { data: previousData, error: fetchError } =
       await supabaseAdmin
@@ -138,8 +139,13 @@ export async function PATCH(request, { params }) {
     const updatedEvent = {
       ...previousEvent,
       ...updates,
+      eventDate: updates.eventDate === ""
+        ? null
+        : updates.eventDate ?? previousEvent.eventDate,
       updatedAt: now,
     };
+console.log("UPDATED EVENT BEFORE DATABASE:", updatedEvent);
+console.log("DATABASE UPDATE PAYLOAD:", toDatabaseUpdates(updatedEvent));
 
     const validationError = validateEvent(updatedEvent);
 
@@ -171,6 +177,7 @@ export async function PATCH(request, { params }) {
       .single();
 
     if (error) throw error;
+    console.log("SUPABASE UPDATED RECORD:", data);
 
     return NextResponse.json({
       success: true,
