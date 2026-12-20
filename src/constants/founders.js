@@ -16,7 +16,7 @@ export const founders = [
     image: "/founders/bavan.png",
   },{
     name: "Akhil G",
-    role: "Co-Founder & CPO",
+    role: "Co-Founder & CTO",
     experience: "Former Software Developer at Vyasaka Technologies Pvt Ltd",
     image:"/founders/ahkil-cpo.png"
   },
