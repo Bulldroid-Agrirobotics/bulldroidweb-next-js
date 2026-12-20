@@ -273,62 +273,62 @@ export default function AboutUs() {
 
         {/* INCUBATION */}
         <div
-          className="mt-16 bg-white rounded-2xl p-10 shadow-md border border-gray-200 
+          className="mt-12 bg-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-md border border-gray-200
           hover:shadow-xl transition-all duration-500"
         >
-          <h3 className="text-3xl font-semibold text-center mb-10 flex items-center justify-center gap-2">
+          <h3 className="text-2xl sm:text-3xl font-semibold text-center mb-8 flex items-center justify-center gap-2">
             <Sparkles className="text-red-600" /> Incubation Details
           </h3>
 
-          {/* LOGOS (Fixed standard heights, single row setup) */}
-          <div className="flex flex-row flex-nowrap justify-center items-center gap-8 sm:gap-14 mb-10 overflow-hidden py-2">
+          {/* LOGOS */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 items-center gap-4 sm:gap-6 max-w-5xl mx-auto mb-8">
             {/* MANAGE */}
-            <div className="relative w-[160px] h-[130px] sm:w-[197px] sm:h-[160px]">
+            <div className="relative w-full h-24 sm:h-28 lg:h-32">
               <Image
                 src="/images/manage.png"
                 alt="MANAGE logo"
                 fill
-                sizes="(max-width: 640px) 160px, 197px"
+                sizes="(max-width: 640px) 40vw, (max-width: 1024px) 20vw, 220px"
                 className="object-contain hover:scale-110 transition duration-300"
               />
             </div>
 
             {/* ALAGAPPA */}
-            <div className="relative w-[220px] h-[200px] sm:w-[242px] sm:h-[220px]">
+            <div className="relative w-full h-24 sm:h-28 lg:h-32">
               <Image
                 src="/images/alagappa.png"
                 alt="Alagappa logo"
                 fill
-                sizes="(max-width: 640px) 220px, 242px"
+                sizes="(max-width: 640px) 40vw, (max-width: 1024px) 20vw, 220px"
                 className="object-contain hover:scale-110 transition duration-300"
               />
             </div>
 
             {/* MKV */}
-            <div className="relative w-[180px] h-[150px] sm:w-[216px] sm:h-[180px]">
+            <div className="relative w-full h-24 sm:h-28 lg:h-32">
               <Image
                 src="/images/mkv.png"
                 alt="MKV logo"
                 fill
-                sizes="(max-width: 640px) 180px, 216px"
+                sizes="(max-width: 640px) 40vw, (max-width: 1024px) 20vw, 220px"
                 className="object-contain hover:scale-110 transition duration-300"
               />
             </div>
 
             {/* GOV */}
-            <div className="relative w-[350px] h-[350px] sm:w-[350px] sm:h-[350px]">
+            <div className="relative w-full h-24 sm:h-28 lg:h-32">
               <Image
                 src="/images/gov.png"
                 alt="Gov logo"
                 fill
-                sizes="220px"
+                sizes="(max-width: 640px) 40vw, (max-width: 1024px) 20vw, 220px"
                 className="object-contain hover:scale-110 transition duration-300"
               />
             </div>
           </div>
 
           {/* DESCRIPTION */}
-          <p className="text-gray-600 text-justify max-w-4xl mx-auto leading-relaxed mb-12">
+          <p className="text-gray-600 text-left max-w-4xl mx-auto leading-relaxed mb-8">
             Our startup is proudly incubated under{" "}
             <a
               href="https://www.manage.gov.in/managecia/"
@@ -375,11 +375,11 @@ export default function AboutUs() {
           </p>
 
           {/* INFO CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             <div
-              className="group p-6 rounded-xl border border-gray-200 
+              className="group p-4 sm:p-6 rounded-xl border border-gray-200
               hover:border-red-500 hover:-translate-y-2 hover:shadow-lg transition duration-300 
-              flex items-center justify-center text-center min-h-[120px]"
+              flex items-center justify-center text-center min-h-[104px] sm:min-h-[120px]"
             >
               <h4 className="font-semibold mb-2 text-red-600">
                 <a
@@ -397,9 +397,9 @@ export default function AboutUs() {
             </div>
 
             <div
-              className="group p-6 rounded-xl border border-gray-200 
+              className="group p-4 sm:p-6 rounded-xl border border-gray-200
               hover:border-red-500 hover:-translate-y-2 hover:shadow-lg transition duration-300 
-              flex items-center justify-center text-center min-h-[120px]"
+              flex items-center justify-center text-center min-h-[104px] sm:min-h-[120px]"
             >
               <h4 className="font-semibold mb-2 text-red-600">
                 <a
@@ -417,9 +417,9 @@ export default function AboutUs() {
             </div>
 
             <div
-              className="group p-6 rounded-xl border border-gray-200 
+              className="group p-4 sm:p-6 rounded-xl border border-gray-200
               hover:border-red-500 hover:-translate-y-2 hover:shadow-lg transition duration-300 
-              flex items-center justify-center text-center min-h-[120px]"
+              flex items-center justify-center text-center min-h-[104px] sm:min-h-[120px]"
             >
               <h4 className="font-semibold mb-2 text-red-600">
                 <a
@@ -437,9 +437,9 @@ export default function AboutUs() {
             </div>
 
             <div
-              className="group p-6 rounded-xl border border-gray-200 
+              className="group p-4 sm:p-6 rounded-xl border border-gray-200
               hover:border-red-500 hover:-translate-y-2 hover:shadow-lg transition duration-300 
-              flex items-center justify-center text-center min-h-[120px]"
+              flex items-center justify-center text-center min-h-[104px] sm:min-h-[120px]"
             >
               <div>
                 <h4 className="font-semibold mb-2 text-red-600">
