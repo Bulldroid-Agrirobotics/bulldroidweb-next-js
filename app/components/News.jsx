@@ -40,7 +40,7 @@ export default function News() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch published events from Supabase
+  // Fetch published events
   useEffect(() => {
     const controller = new AbortController();
 
@@ -363,7 +363,7 @@ export default function News() {
 
                       </p>
 
-                      {/* VIEW EVENT */}
+                      {/* VIEW EVENT BUTTON */}
                       <button
                         onClick={() => openGallery(event)}
                         className="
@@ -480,7 +480,7 @@ export default function News() {
       </div>
 
       {/* ===================================
-          PREMIUM EVENT GALLERY MODAL
+          BULLDROID LIGHT EVENT GALLERY MODAL
       =================================== */}
 
       {selectedEvent && (
@@ -489,7 +489,7 @@ export default function News() {
           className="
             fixed inset-0 z-[100]
             flex items-center justify-center
-            bg-black/85 backdrop-blur-md
+            bg-gray-900/60 backdrop-blur-sm
             p-2 sm:p-4 md:p-6
           "
           onClick={closeGallery}
@@ -502,9 +502,9 @@ export default function News() {
             className="
               relative w-full max-w-6xl
               max-h-[94dvh]
-              bg-[#111318]
+              bg-white
               rounded-2xl sm:rounded-3xl
-              border border-white/10
+              border border-gray-200
               shadow-2xl overflow-hidden
               flex flex-col
             "
@@ -512,20 +512,25 @@ export default function News() {
           >
 
             {/* MODAL HEADER */}
-            <div className="
-              flex items-center justify-between
-              px-4 sm:px-6 py-3 sm:py-4
-              border-b border-white/10 shrink-0
-            ">
+            <div
+              className="
+                flex items-center justify-between
+                px-4 sm:px-6 py-3 sm:py-4
+                bg-white border-b border-gray-200
+                shrink-0
+              "
+            >
 
               <div className="flex items-center gap-2">
 
-                <div className="w-2 h-2 rounded-full bg-red-500" />
+                <div className="w-2 h-2 rounded-full bg-red-600" />
 
-                <span className="
-                  text-white/80 text-xs sm:text-sm
-                  font-semibold tracking-widest uppercase
-                ">
+                <span
+                  className="
+                    text-gray-800 text-xs sm:text-sm
+                    font-bold tracking-widest uppercase
+                  "
+                >
                   Bulldroid Events
                 </span>
 
@@ -533,7 +538,7 @@ export default function News() {
 
               <div className="flex items-center gap-3">
 
-                <span className="text-white/50 text-xs">
+                <span className="text-gray-500 text-xs font-medium">
                   {String(activeImage + 1).padStart(2, "0")} /{" "}
                   {String(galleryImages.length).padStart(2, "0")}
                 </span>
@@ -543,8 +548,12 @@ export default function News() {
                   aria-label="Close gallery"
                   className="
                     w-9 h-9 flex items-center justify-center
-                    rounded-full bg-white/10 text-white
-                    hover:bg-red-600 transition-all duration-200
+                    rounded-full bg-gray-100
+                    border border-gray-200
+                    text-gray-700
+                    hover:bg-red-600 hover:text-white
+                    hover:border-red-600
+                    transition-all duration-200
                   "
                 >
                   <X size={19} />
@@ -557,7 +566,7 @@ export default function News() {
             {/* MAIN IMAGE VIEWER */}
             <div
               className="
-                relative bg-[#090a0d]
+                relative bg-gray-100
                 flex items-center justify-center
                 w-full h-[30dvh] sm:h-[38dvh]
                 md:h-[42dvh]
@@ -574,17 +583,10 @@ export default function News() {
                   alt={`${selectedEvent.title} - Photo ${activeImage + 1}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 1100px"
-                  className="object-contain p-1 sm:p-2"
+                  className="object-contain p-2 sm:p-3"
                 />
 
               )}
-
-              {/* IMAGE GRADIENT */}
-              <div className="
-                absolute inset-0 pointer-events-none
-                bg-gradient-to-t from-black/20
-                via-transparent to-black/10
-              " />
 
               {/* PREVIOUS IMAGE */}
               {galleryImages.length > 1 && (
@@ -596,10 +598,12 @@ export default function News() {
                     absolute left-2 sm:left-5 top-1/2
                     -translate-y-1/2 z-10
                     w-10 h-10 sm:w-12 sm:h-12
-                    rounded-full bg-black/60
-                    border border-white/20 text-white
+                    rounded-full bg-white/95
+                    border border-gray-200
+                    text-gray-700 shadow-md
                     flex items-center justify-center
-                    hover:bg-red-600 hover:border-red-600
+                    hover:bg-red-600 hover:text-white
+                    hover:border-red-600
                     transition-all duration-200
                   "
                 >
@@ -618,10 +622,12 @@ export default function News() {
                     absolute right-2 sm:right-5 top-1/2
                     -translate-y-1/2 z-10
                     w-10 h-10 sm:w-12 sm:h-12
-                    rounded-full bg-black/60
-                    border border-white/20 text-white
+                    rounded-full bg-white/95
+                    border border-gray-200
+                    text-gray-700 shadow-md
                     flex items-center justify-center
-                    hover:bg-red-600 hover:border-red-600
+                    hover:bg-red-600 hover:text-white
+                    hover:border-red-600
                     transition-all duration-200
                   "
                 >
@@ -635,14 +641,16 @@ export default function News() {
             {/* THUMBNAIL NAVIGATION */}
             {galleryImages.length > 1 && (
 
-              <div className="
-                flex items-center gap-2 sm:gap-3
-                px-4 sm:px-6 py-2
-                bg-[#15171d]
-                border-b border-white/10
-                overflow-x-auto shrink-0
-                scrollbar-hide
-              ">
+              <div
+                className="
+                  flex items-center gap-2 sm:gap-3
+                  px-4 sm:px-6 py-3
+                  bg-gray-50
+                  border-b border-gray-200
+                  overflow-x-auto shrink-0
+                  scrollbar-hide
+                "
+              >
 
                 {galleryImages.map((image, index) => (
 
@@ -659,8 +667,8 @@ export default function News() {
                       border-2 transition-all duration-200
                       ${
                         activeImage === index
-                          ? "border-red-500 opacity-100"
-                          : "border-transparent opacity-50 hover:opacity-100"
+                          ? "border-red-600 opacity-100"
+                          : "border-gray-200 opacity-70 hover:opacity-100"
                       }
                     `}
                   >
@@ -682,58 +690,68 @@ export default function News() {
             )}
 
             {/* EVENT INFORMATION */}
-            <div className="
-              px-5 sm:px-8 py-5 sm:py-7
-              bg-[#111318]
-              overflow-y-auto flex-1 min-h-0
-            ">
+            <div
+              className="
+                px-5 sm:px-8 py-5 sm:py-7
+                bg-white
+                overflow-y-auto flex-1 min-h-0
+              "
+            >
 
               {/* CATEGORY */}
               <div className="flex flex-wrap items-center gap-2 mb-3">
 
-                <span className="
-                  inline-flex items-center
-                  bg-red-500/10 text-red-400
-                  border border-red-500/20
-                  px-3 py-1.5 rounded-full
-                  text-[10px] sm:text-xs
-                  font-bold tracking-wider uppercase
-                ">
+                <span
+                  className="
+                    inline-flex items-center
+                    bg-red-50 text-red-600
+                    border border-red-100
+                    px-3 py-1.5 rounded-full
+                    text-[10px] sm:text-xs
+                    font-bold tracking-wider uppercase
+                  "
+                >
                   {selectedEvent.category}
                 </span>
 
               </div>
 
               {/* EVENT TITLE */}
-              <h2 className="
-                text-white text-xl sm:text-2xl
-                md:text-3xl font-bold leading-tight
-              ">
+              <h2
+                className="
+                  text-gray-900 text-xl sm:text-2xl
+                  md:text-3xl font-extrabold leading-tight
+                "
+              >
                 {selectedEvent.title}
               </h2>
 
               {/* DESCRIPTION */}
-              <p className="
-                text-gray-400 text-sm sm:text-base
-                leading-relaxed mt-3 max-w-4xl
-              ">
+              <p
+                className="
+                  text-gray-600 text-sm sm:text-base
+                  leading-relaxed mt-3 max-w-4xl
+                "
+              >
                 {selectedEvent.content || selectedEvent.excerpt}
               </p>
 
               {/* EVENT DETAILS */}
-              <div className="
-                flex flex-wrap items-center
-                gap-x-6 gap-y-3 mt-5 pt-4
-                border-t border-white/10
-              ">
+              <div
+                className="
+                  flex flex-wrap items-center
+                  gap-x-6 gap-y-3 mt-5 pt-4
+                  border-t border-gray-200
+                "
+              >
 
                 {(selectedEvent.eventDate || selectedEvent.publishedAt) && (
 
-                  <div className="flex items-center gap-2 text-gray-400">
+                  <div className="flex items-center gap-2 text-gray-600">
 
                     <CalendarDays
                       size={16}
-                      className="text-red-400"
+                      className="text-red-600"
                     />
 
                     <span className="text-xs sm:text-sm">
@@ -752,11 +770,11 @@ export default function News() {
 
                 {selectedEvent.location && (
 
-                  <div className="flex items-center gap-2 text-gray-400">
+                  <div className="flex items-center gap-2 text-gray-600">
 
                     <MapPin
                       size={16}
-                      className="text-red-400"
+                      className="text-red-600"
                     />
 
                     <span className="text-xs sm:text-sm">
@@ -772,13 +790,16 @@ export default function News() {
               {/* PHOTO COUNTER */}
               {galleryImages.length > 1 && (
 
-                <div className="text-gray-500 text-xs mt-4">
+                <div className="text-gray-400 text-xs mt-4">
                   Photo {activeImage + 1} of {galleryImages.length}
                 </div>
 
               )}
 
             </div>
+
+            {/* BULLDROID RED ACCENT */}
+            <div className="h-1 bg-red-600 shrink-0" />
 
           </div>
 
